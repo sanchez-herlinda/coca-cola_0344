@@ -1,0 +1,47 @@
+{% extends 'usuario/base_usuario.html' %}
+{% block titulo %}Inicio - Coca-Cola{% endblock %}
+{% block contenido %}
+<div class="bloque">
+    <h1>Bienvenido a la tienda Coca-Cola</h1>
+    <p>Encuentra presentaciones clásicas, retornables y promociones especiales pensadas para refrescar tus días.</p>
+</div>
+
+<div class="bloque" id="promociones">
+    <h2>Promociones vigentes</h2>
+    {% if promociones %}
+        <div class="grid-tarjetas">
+            {% for promo in promociones %}
+                <div class="tarjeta">
+                    <h3>{{ promo.nombre }}</h3>
+                    <p>Inicio: {{ promo.fecha_inicio }}</p>
+                    <p>Finaliza: {{ promo.fecha_fin }}</p>
+                    <a class="btn" href="{% url 'promociones' %}">Ver detalle</a>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>No hay promociones activas en este momento.</p>
+    {% endif %}
+</div>
+
+<div class="bloque">
+    <h2>Productos destacados</h2>
+    {% if destacados %}
+        <div class="grid-tarjetas">
+            {% for item in destacados %}
+                <div class="tarjeta">
+                    <a href="{% url 'detalle_producto' item.id %}">
+                        <img src="{{ item.producto.imagen|default:'https://via.placeholder.com/200x150.png?text=Producto' }}" alt="{{ item.producto.nombre }}">
+                        <h3>{{ item.producto.nombre }}</h3>
+                    </a>
+                    <p>{{ item.nombre_presentacion }}</p>
+                    <p>Precio base: ${{ item.precio_base }}</p>
+                    <a class="btn" href="{% url 'detalle_producto' item.id %}">Ver detalle</a>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>Agrega productos para mostrarlos como destacados.</p>
+    {% endif %}
+</div>
+{% endblock %}

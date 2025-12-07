@@ -1,0 +1,80 @@
+{% extends 'admin/base_admin.html' %}
+{% block titulo %}Perfil de usuario{% endblock %}
+{% block contenido %}
+<div class="bloque">
+    <h1>Perfil de {{ usuario.email }}</h1>
+    <p><strong>Nombre:</strong> {{ usuario.get_full_name }}</p>
+    <p><strong>Fecha de nacimiento:</strong> {{ usuario.nacimiento|default:'Sin registrar' }}</p>
+    <p><strong>Fecha de alta:</strong> {{ usuario.fecha_registro }}</p>
+    <p><strong>Administrador:</strong> {% if usuario.es_admin %}Sí{% else %}No{% endif %}</p>
+</div>
+
+<div class="bloque">
+    <h2>Direcciones</h2>
+    {% if direcciones %}
+        <ul>
+            {% for direccion in direcciones %}
+                <li>{{ direccion }}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No tiene direcciones registradas.</p>
+    {% endif %}
+</div>
+
+<div class="bloque">
+    <h2>Pedidos del usuario</h2>
+    {% if pedidos %}
+        <table class="tabla">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Fecha</th>
+                    <th>Estado</th>
+                    <th>Total</th>
+                    <th>Detalle</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for pedido in pedidos %}
+                    <tr>
+                        <td>{{ pedido.id }}</td>
+                        <td>{{ pedido.fecha_pedido }}</td>
+                        <td>{{ pedido.get_estado_pedido_display }}</td>
+                        <td>${{ pedido.total }}</td>
+                        <td><a class="btn" href="{% url 'admin_detalle_pedido' pedido.id %}">Ver</a></td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No tiene pedidos registrados.</p>
+    {% endif %}
+</div>
+
+<div class="bloque">
+    <h2>Servicios solicitados</h2>
+    {% if servicios %}
+        <table class="tabla">
+            <thead>
+                <tr>
+                    <th>Título</th>
+                    <th>Estado</th>
+                    <th>Fecha</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for servicio in servicios %}
+                    <tr>
+                        <td>{{ servicio.titulo }}</td>
+                        <td>{{ servicio.get_estado_display }}</td>
+                        <td>{{ servicio.fecha_registro }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No tiene servicios registrados.</p>
+    {% endif %}
+</div>
+{% endblock %}

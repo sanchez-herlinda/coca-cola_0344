@@ -1,0 +1,61 @@
+{% extends 'admin/base_admin.html' %}
+{% block titulo %}Servicios solicitados{% endblock %}
+{% block contenido %}
+<div class="bloque">
+    <h1>Servicios solicitados</h1>
+</div>
+
+<div class="bloque">
+    <h2>Listado de servicios</h2>
+    {% if servicios %}
+        <table class="tabla">
+            <thead>
+                <tr>
+                    <th>Título</th>
+                    <th>Usuario</th>
+                    <th>Estado</th>
+                    <th>Fecha</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for servicio in servicios %}
+                    <tr>
+                        <td>{{ servicio.titulo }}</td>
+                        <td><a href="{% url 'admin_perfil_usuario' servicio.usuario.id %}">{{ servicio.usuario.email }}</a></td>
+                        <td>{{ servicio.get_estado_display }}</td>
+                        <td>{{ servicio.fecha_registro }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No hay servicios registrados.</p>
+    {% endif %}
+</div>
+
+<div class="bloque">
+    <h2>Detalle de seguimientos</h2>
+    {% if detalles %}
+        <table class="tabla">
+            <thead>
+                <tr>
+                    <th>Servicio</th>
+                    <th>Comentario</th>
+                    <th>Fecha</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for det in detalles %}
+                    <tr>
+                        <td>{{ det.servicio.titulo }}</td>
+                        <td>{{ det.comentario }}</td>
+                        <td>{{ det.fecha }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No se han capturado comentarios.</p>
+    {% endif %}
+</div>
+{% endblock %}

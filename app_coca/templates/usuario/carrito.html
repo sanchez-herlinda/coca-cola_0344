@@ -1,0 +1,57 @@
+{% extends 'usuario/base_usuario.html' %}
+{% block titulo %}Carrito - Coca-Cola{% endblock %}
+{% block contenido %}
+<div class="bloque">
+    <h1>Mi carrito</h1>
+</div>
+
+<div class="bloque">
+    {% if items %}
+        <table class="tabla">
+            <thead>
+                <tr>
+                    <th>Producto</th>
+                    <th>Presentación</th>
+                    <th>Cantidad</th>
+                    <th>Precio unitario</th>
+                    <th>Subtotal</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in items %}
+                    <tr>
+                        <td>{{ item.presentacion.producto.nombre }}</td>
+                        <td>{{ item.presentacion.nombre_presentacion }}</td>
+                        <td>
+                            <form action="{% url 'actualizar_carrito' item.presentacion.id %}" method="post">
+                                {% csrf_token %}
+                                <input type="number" name="cantidad" value="{{ item.cantidad }}" min="1">
+                                <button class="btn" type="submit">Actualizar</button>
+                            </form>
+                        </td>
+                        <td>${{ item.presentacion.precio_base }}</td>
+                        <td>${{ item.subtotal }}</td>
+                        <td>
+                            <form action="{% url 'eliminar_carrito' item.presentacion.id %}" method="post">
+                                {% csrf_token %}
+                                <button class="btn" type="submit">Quitar</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="bloque">
+            <p><strong>Subtotal:</strong> ${{ subtotal }}</p>
+            <p><strong>Impuestos (16%):</strong> ${{ impuestos }}</p>
+            <p><strong>Total:</strong> ${{ total }}</p>
+            <a class="btn" href="{% url 'checkout' %}">Continuar con el pago</a>
+        </div>
+    {% else %}
+        <p>Tu carrito está vacío.</p>
+        <a class="btn" href="{% url 'productos' %}">Ir a productos</a>
+    {% endif %}
+</div>
+{% endblock %}

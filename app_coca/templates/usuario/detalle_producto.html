@@ -1,0 +1,72 @@
+{% extends 'usuario/base_usuario.html' %}
+{% block titulo %}Detalle - Coca-Cola{% endblock %}
+{% block contenido %}
+{% if presentacion %}
+    <div class="bloque">
+        <h1>{{ presentacion.producto.nombre }}</h1>
+        <div class="tarjeta">
+            <img src="{{ presentacion.producto.imagen|default:'https://via.placeholder.com/240x180.png?text=Producto' }}" alt="{{ presentacion.producto.nombre }}">
+            <p><strong>Presentación:</strong> {{ presentacion.nombre_presentacion }}</p>
+            <p><strong>Precio:</strong> ${{ presentacion.precio_base }}</p>
+            <p><strong>Stock disponible:</strong> {{ presentacion.stock }}</p>
+            <p><strong>Marca:</strong> {{ presentacion.producto.marca.nombre }}</p>
+            <p><strong>Subtipo:</strong> {{ presentacion.producto.subtipo.nombre }}</p>
+            <p><strong>Contenido neto:</strong> {{ presentacion.detalle_producto.contenido_neto }}</p>
+            <p><strong>Sabor:</strong> {{ presentacion.detalle_producto.sabor|default:'Sin especificar' }}</p>
+            <p><strong>Material del envase:</strong> {{ presentacion.detalle_producto.material_envase|default:'Sin especificar' }}</p>
+            <p><strong>Retornable:</strong> {% if presentacion.producto.es_retornable %}Sí{% else %}No{% endif %}</p>
+            <a class="btn" href="{% url 'agregar_carrito' presentacion.id %}">Agregar al carrito</a>
+        </div>
+    </div>
+
+    <div class="bloque">
+        <h2>Promociones del producto</h2>
+        {% if promociones %}
+            <ul>
+                {% for rel in promociones %}
+                    <li>{{ rel.promocion.nombre }} (compra mínima {{ rel.cantidad_minima }})</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>Este producto no tiene promociones vigentes.</p>
+        {% endif %}
+    </div>
+{% elif pedido_usuario %}
+    <div class="bloque">
+        <h1>Pedido #{{ pedido_usuario.id }}</h1>
+        <p><strong>Fecha:</strong> {{ pedido_usuario.fecha_pedido }}</p>
+        <p><strong>Estado:</strong> {{ pedido_usuario.get_estado_pedido_display }}</p>
+        <p><strong>Método de pago:</strong> {{ pedido_usuario.get_metodo_pago_display }}</p>
+        <p><strong>Total:</strong> ${{ pedido_usuario.total }}</p>
+        <p><strong>Dirección:</strong> {{ pedido_usuario.direccion }}</p>
+    </div>
+    <div class="bloque">
+        <h2>Detalles del pedido</h2>
+        <table class="tabla">
+            <thead>
+                <tr>
+                    <th>Producto</th>
+                    <th>Presentación</th>
+                    <th>Cantidad</th>
+                    <th>Precio unitario</th>
+                    <th>Subtotal</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for detalle in pedido_usuario.detalles.all %}
+                    <tr>
+                        <td>{{ detalle.presentacion.producto.nombre }}</td>
+                        <td>{{ detalle.presentacion.nombre_presentacion }}</td>
+                        <td>{{ detalle.cantidad }}</td>
+                        <td>${{ detalle.precio_unitario }}</td>
+                        <td>${{ detalle.subtotal }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <a class="btn" href="{% url 'perfil' %}">Regresar a mis pedidos</a>
+    </div>
+{% else %}
+    <p>No hay información para mostrar.</p>
+{% endif %}
+{% endblock %}

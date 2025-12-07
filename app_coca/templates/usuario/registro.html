@@ -1,0 +1,27 @@
+{% extends 'usuario/base_usuario.html' %}
+{% block titulo %}Registro - Coca-Cola{% endblock %}
+{% block contenido %}
+<div class="bloque">
+    <h1>Crear cuenta</h1>
+</div>
+
+<div class="bloque">
+    <form method="post">
+        {% csrf_token %}
+        {{ formulario.non_field_errors }}
+        <label>Correo</label>
+        {{ formulario.email }} {{ formulario.email.errors }}
+        <label>Nombre</label>
+        {{ formulario.nombre }} {{ formulario.nombre.errors }}
+        <label>Apellido</label>
+        {{ formulario.apellido }} {{ formulario.apellido.errors }}
+        <label>Fecha de nacimiento</label>
+        {{ formulario.nacimiento }} {{ formulario.nacimiento.errors }}
+        <label>Contraseña</label>
+        {{ formulario.password1 }} {{ formulario.password1.errors }}
+        <label>Repite la contraseña</label>
+        {{ formulario.password2 }} {{ formulario.password2.errors }}
+        <button class="btn" type="submit">Registrarme</button>
+    </form>
+</div>
+{% endblock %}

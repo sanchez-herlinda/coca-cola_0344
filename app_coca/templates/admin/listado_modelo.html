@@ -1,0 +1,351 @@
+{% extends 'admin/base_admin.html' %}
+{% block titulo %}Listado - {{ config.titulo }}{% endblock %}
+{% block contenido %}
+<div class="bloque">
+    <h1>{{ config.titulo }}</h1>
+    {% if clave not in 'pedidos,detalles-servicio,servicios' %}
+        <a class="btn" href="{% url 'admin_crear_modelo' clave %}">Nuevo registro</a>
+    {% endif %}
+</div>
+
+<div class="bloque">
+    {% if es_pedidos %}
+        {% if objetos %}
+            <table class="tabla">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Usuario</th>
+                        <th>Estado</th>
+                        <th>Total</th>
+                        <th>Fecha</th>
+                        <th>Detalle</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for pedido in objetos %}
+                        <tr>
+                            <td>{{ pedido.id }}</td>
+                            <td><a href="{% url 'admin_perfil_usuario' pedido.usuario.id %}">{{ pedido.usuario.email }}</a></td>
+                            <td>{{ pedido.get_estado_pedido_display }}</td>
+                            <td>${{ pedido.total }}</td>
+                            <td>{{ pedido.fecha_pedido }}</td>
+                            <td><a class="btn" href="{% url 'admin_detalle_pedido' pedido.id %}">Ver</a></td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>No hay pedidos registrados.</p>
+        {% endif %}
+    {% elif es_usuarios %}
+        {% if objetos %}
+            <table class="tabla">
+                <thead>
+                    <tr>
+                        <th>Correo</th>
+                        <th>Nombre</th>
+                        <th>Fecha de registro</th>
+                        <th>Administrador</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for usuario in objetos %}
+                        <tr>
+                            <td><a href="{% url 'admin_perfil_usuario' usuario.id %}">{{ usuario.email }}</a></td>
+                            <td>{{ usuario.get_full_name }}</td>
+                            <td>{{ usuario.fecha_registro }}</td>
+                            <td>{% if usuario.es_admin %}Sí{% else %}No{% endif %}</td>
+                            <td>
+                                <a class="btn" href="{% url 'admin_editar_modelo' clave usuario.id %}">Editar</a>
+                                <a class="btn" href="{% url 'admin_eliminar_modelo' clave usuario.id %}">Eliminar</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>No hay usuarios registrados.</p>
+        {% endif %}
+    {% elif clave == 'tipos' %}
+        {% if objetos %}
+            <table class="tabla">
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for tipo in objetos %}
+                        <tr>
+                            <td>{{ tipo.nombre }}</td>
+                            <td>
+                                <a class="btn" href="{% url 'admin_editar_modelo' clave tipo.id %}">Editar</a>
+                                <a class="btn" href="{% url 'admin_eliminar_modelo' clave tipo.id %}">Eliminar</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>No hay registros.</p>
+        {% endif %}
+    {% elif clave == 'subtipos' %}
+        {% if objetos %}
+            <table class="tabla">
+                <thead>
+                    <tr>
+                        <th>Tipo</th>
+                        <th>Nombre</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for subtipo in objetos %}
+                        <tr>
+                            <td>{{ subtipo.tipo.nombre }}</td>
+                            <td>{{ subtipo.nombre }}</td>
+                            <td>
+                                <a class="btn" href="{% url 'admin_editar_modelo' clave subtipo.id %}">Editar</a>
+                                <a class="btn" href="{% url 'admin_eliminar_modelo' clave subtipo.id %}">Eliminar</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>Sin subtipos registrados.</p>
+        {% endif %}
+    {% elif clave == 'marcas' %}
+        {% if objetos %}
+            <table class="tabla">
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for marca in objetos %}
+                        <tr>
+                            <td>{{ marca.nombre }}</td>
+                            <td>
+                                <a class="btn" href="{% url 'admin_editar_modelo' clave marca.id %}">Editar</a>
+                                <a class="btn" href="{% url 'admin_eliminar_modelo' clave marca.id %}">Eliminar</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>Sin marcas registradas.</p>
+        {% endif %}
+    {% elif clave == 'productos' %}
+        {% if objetos %}
+            <table class="tabla">
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Marca</th>
+                        <th>Subtipo</th>
+                        <th>Retornable</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for producto in objetos %}
+                        <tr>
+                            <td>{{ producto.nombre }}</td>
+                            <td>{{ producto.marca.nombre }}</td>
+                            <td>{{ producto.subtipo.nombre }}</td>
+                            <td>{% if producto.es_retornable %}Sí{% else %}No{% endif %}</td>
+                            <td>
+                                <a class="btn" href="{% url 'admin_editar_modelo' clave producto.id %}">Editar</a>
+                                <a class="btn" href="{% url 'admin_eliminar_modelo' clave producto.id %}">Eliminar</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>No hay productos.</p>
+        {% endif %}
+    {% elif clave == 'detalles-producto' %}
+        {% if objetos %}
+            <table class="tabla">
+                <thead>
+                    <tr>
+                        <th>Contenido neto</th>
+                        <th>Sabor</th>
+                        <th>Material</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for detalle in objetos %}
+                        <tr>
+                            <td>{{ detalle.contenido_neto }}</td>
+                            <td>{{ detalle.sabor|default:'N/A' }}</td>
+                            <td>{{ detalle.material_envase|default:'N/A' }}</td>
+                            <td>
+                                <a class="btn" href="{% url 'admin_editar_modelo' clave detalle.id %}">Editar</a>
+                                <a class="btn" href="{% url 'admin_eliminar_modelo' clave detalle.id %}">Eliminar</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>No hay detalles registrados.</p>
+        {% endif %}
+    {% elif clave == 'presentaciones' %}
+        {% if objetos %}
+            <table class="tabla">
+                <thead>
+                    <tr>
+                        <th>Producto</th>
+                        <th>Presentación</th>
+                        <th>Precio</th>
+                        <th>Stock</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for pres in objetos %}
+                        <tr>
+                            <td>{{ pres.producto.nombre }}</td>
+                            <td>{{ pres.nombre_presentacion }}</td>
+                            <td>${{ pres.precio_base }}</td>
+                            <td>{{ pres.stock }}</td>
+                            <td>
+                                <a class="btn" href="{% url 'admin_editar_modelo' clave pres.id %}">Editar</a>
+                                <a class="btn" href="{% url 'admin_eliminar_modelo' clave pres.id %}">Eliminar</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>No hay presentaciones registradas.</p>
+        {% endif %}
+    {% elif clave == 'promociones' %}
+        {% if objetos %}
+            <table class="tabla">
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Inicio</th>
+                        <th>Fin</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for promo in objetos %}
+                        <tr>
+                            <td>{{ promo.nombre }}</td>
+                            <td>{{ promo.fecha_inicio }}</td>
+                            <td>{{ promo.fecha_fin }}</td>
+                            <td>
+                                <a class="btn" href="{% url 'admin_editar_modelo' clave promo.id %}">Editar</a>
+                                <a class="btn" href="{% url 'admin_eliminar_modelo' clave promo.id %}">Eliminar</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>No hay promociones.</p>
+        {% endif %}
+    {% elif clave == 'promociones-items' %}
+        {% if objetos %}
+            <table class="tabla">
+                <thead>
+                    <tr>
+                        <th>Promoción</th>
+                        <th>Presentación</th>
+                        <th>Cantidad mínima</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in objetos %}
+                        <tr>
+                            <td>{{ item.promocion.nombre }}</td>
+                            <td>{{ item.presentacion.producto.nombre }} - {{ item.presentacion.nombre_presentacion }}</td>
+                            <td>{{ item.cantidad_minima }}</td>
+                            <td>
+                                <a class="btn" href="{% url 'admin_editar_modelo' clave item.id %}">Editar</a>
+                                <a class="btn" href="{% url 'admin_eliminar_modelo' clave item.id %}">Eliminar</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>No hay productos en promociones.</p>
+        {% endif %}
+    {% elif clave == 'servicios' %}
+        {% if objetos %}
+            <table class="tabla">
+                <thead>
+                    <tr>
+                        <th>Título</th>
+                        <th>Usuario</th>
+                        <th>Estado</th>
+                        <th>Fecha</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for servicio in objetos %}
+                        <tr>
+                            <td>{{ servicio.titulo }}</td>
+                            <td><a href="{% url 'admin_perfil_usuario' servicio.usuario.id %}">{{ servicio.usuario.email }}</a></td>
+                            <td>{{ servicio.get_estado_display }}</td>
+                            <td>{{ servicio.fecha_registro }}</td>
+                            <td>
+                                <a class="btn" href="{% url 'admin_editar_modelo' clave servicio.id %}">Editar</a>
+                                <a class="btn" href="{% url 'admin_eliminar_modelo' clave servicio.id %}">Eliminar</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>No hay servicios registrados.</p>
+        {% endif %}
+    {% elif clave == 'detalles-servicio' %}
+        {% if objetos %}
+            <table class="tabla">
+                <thead>
+                    <tr>
+                        <th>Servicio</th>
+                        <th>Comentario</th>
+                        <th>Fecha</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for det in objetos %}
+                        <tr>
+                            <td>{{ det.servicio.titulo }}</td>
+                            <td>{{ det.comentario }}</td>
+                            <td>{{ det.fecha }}</td>
+                            <td>
+                                <a class="btn" href="{% url 'admin_editar_modelo' clave det.id %}">Editar</a>
+                                <a class="btn" href="{% url 'admin_eliminar_modelo' clave det.id %}">Eliminar</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>No hay comentarios registrados.</p>
+        {% endif %}
+    {% else %}
+        <p>No se configuró la tabla para este modelo.</p>
+    {% endif %}
+</div>
+{% endblock %}

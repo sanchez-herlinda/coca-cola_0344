@@ -1,0 +1,72 @@
+{% extends 'usuario/base_usuario.html' %}
+{% block titulo %}Mi perfil - Coca-Cola{% endblock %}
+{% block contenido %}
+<div class="bloque">
+    <h1>Mi perfil</h1>
+    <p><strong>Correo:</strong> {{ request.user.email }}</p>
+    <p><strong>Nombre:</strong> {{ request.user.get_full_name }}</p>
+    <p><strong>Fecha de nacimiento:</strong> {{ request.user.nacimiento|default:'Sin registrar' }}</p>
+</div>
+
+<div class="bloque">
+    <h2>Direcciones guardadas</h2>
+    {% if direcciones %}
+        <ul>
+            {% for direccion in direcciones %}
+                <li>{{ direccion }}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No tienes direcciones guardadas.</p>
+    {% endif %}
+</div>
+
+<div class="bloque">
+    <h3>Agregar nueva dirección</h3>
+    <form method="post">
+        {% csrf_token %}
+        {{ formulario_direccion.non_field_errors }}
+        <label>Calle</label>
+        {{ formulario_direccion.calle }} {{ formulario_direccion.calle.errors }}
+        <label>Colonia</label>
+        {{ formulario_direccion.colonia }} {{ formulario_direccion.colonia.errors }}
+        <label>Código postal</label>
+        {{ formulario_direccion.codigo_postal }} {{ formulario_direccion.codigo_postal.errors }}
+        <label>Ciudad</label>
+        {{ formulario_direccion.ciudad }} {{ formulario_direccion.ciudad.errors }}
+        <label>Número</label>
+        {{ formulario_direccion.numero }} {{ formulario_direccion.numero.errors }}
+        <button class="btn" type="submit">Guardar dirección</button>
+    </form>
+</div>
+
+<div class="bloque">
+    <h2>Mis pedidos</h2>
+    {% if pedidos %}
+        <table class="tabla">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Fecha</th>
+                    <th>Estado</th>
+                    <th>Total</th>
+                    <th>Detalle</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for pedido in pedidos %}
+                    <tr>
+                        <td>{{ pedido.id }}</td>
+                        <td>{{ pedido.fecha_pedido }}</td>
+                        <td>{{ pedido.get_estado_pedido_display }}</td>
+                        <td>${{ pedido.total }}</td>
+                        <td><a class="btn" href="{% url 'detalle_pedido_usuario' pedido.id %}">Ver</a></td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No has realizado pedidos.</p>
+    {% endif %}
+</div>
+{% endblock %}

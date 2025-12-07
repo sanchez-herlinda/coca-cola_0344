@@ -1,0 +1,59 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block titulo %}Panel administrador{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'app_coca/styles.css' %}">
+</head>
+<body>
+<header class="encabezado">
+    <div class="contenedor cabecera">
+        <a href="{% url 'panel_admin' %}" class="logo">Panel Coca-Cola</a>
+        <div class="saludo">
+            {% if request.user.is_authenticated %}
+                Administrador: {{ request.user.get_full_name|default:request.user.email }}
+            {% endif %}
+        </div>
+        <div class="iconos">
+            <a href="{% url 'inicio' %}" class="icono">Ver sitio</a>
+            <a href="{% url 'cerrar_sesion' %}" class="icono">Cerrar sesión</a>
+        </div>
+    </div>
+    <nav class="barra">
+        <div class="contenedor">
+            <ul class="nav-lista">
+                <li><a href="{% url 'panel_admin' %}">Inicio</a></li>
+                <li><a href="{% url 'admin_listado_modelo' 'tipos' %}">Tipos</a></li>
+                <li><a href="{% url 'admin_listado_modelo' 'subtipos' %}">Subtipos</a></li>
+                <li><a href="{% url 'admin_listado_modelo' 'marcas' %}">Marcas</a></li>
+                <li><a href="{% url 'admin_listado_modelo' 'productos' %}">Productos</a></li> 
+                <li><a href="{% url 'admin_listado_modelo' 'detalles-producto' %}">Detalles Producto</a></li>
+                <li><a href="{% url 'admin_listado_modelo' 'presentaciones' %}">Presentaciones</a></li>
+                <li><a href="{% url 'admin_listado_modelo' 'promociones' %}">Promociones</a></li>
+                <li><a href="{% url 'admin_servicios' %}">Servicios</a></li>
+                <li><a href="{% url 'admin_pedidos' %}">Pedidos</a></li>
+                <li><a href="{% url 'admin_usuarios' %}">Usuarios</a></li>
+            </ul>
+        </div>
+    </nav>
+</header>
+
+<main class="contenedor principal">
+    {% if messages %}
+        <ul class="mensajes">
+            {% for mensaje in messages %}
+                <li class="mensaje {{ mensaje.tags }}">{{ mensaje }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+    {% block contenido %}{% endblock %}
+</main>
+
+<footer class="pie">
+    <div class="contenedor">
+        <p>Herlinda Cecilia Sanchez Martinez 5ºJ - Construye Aplicaciones Web</p>
+    </div>
+</footer>
+</body>
+</html>

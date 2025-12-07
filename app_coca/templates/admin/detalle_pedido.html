@@ -1,0 +1,55 @@
+{% extends 'admin/base_admin.html' %}
+{% block titulo %}Detalle de pedido{% endblock %}
+{% block contenido %}
+<div class="bloque">
+    <h1>Pedido #{{ pedido.id }}</h1>
+    <p><strong>Cliente:</strong> <a href="{% url 'admin_perfil_usuario' pedido.usuario.id %}">{{ pedido.usuario.email }}</a></p>
+    <p><strong>Fecha:</strong> {{ pedido.fecha_pedido }}</p>
+    <p><strong>Estado actual:</strong> {{ pedido.get_estado_pedido_display }}</p>
+    <p><strong>Total:</strong> ${{ pedido.total }}</p>
+    <p><strong>Método de pago:</strong> {{ pedido.get_metodo_pago_display }}</p>
+    <p><strong>Dirección:</strong> {{ pedido.direccion }}</p>
+</div>
+
+<div class="bloque">
+    <h2>Actualizar estado</h2>
+    <form method="post" action="{% url 'admin_cambiar_estado_pedido' pedido.id %}">
+        {% csrf_token %}
+        <select name="estado_pedido">
+            <option value="pendiente" {% if pedido.estado_pedido == 'pendiente' %}selected{% endif %}>Pendiente</option>
+            <option value="pagado" {% if pedido.estado_pedido == 'pagado' %}selected{% endif %}>Pagado</option>
+            <option value="en_proceso" {% if pedido.estado_pedido == 'en_proceso' %}selected{% endif %}>En proceso</option>
+            <option value="enviado" {% if pedido.estado_pedido == 'enviado' %}selected{% endif %}>Enviado</option>
+            <option value="entregado" {% if pedido.estado_pedido == 'entregado' %}selected{% endif %}>Entregado</option>
+            <option value="cancelado" {% if pedido.estado_pedido == 'cancelado' %}selected{% endif %}>Cancelado</option>
+        </select>
+        <button class="btn" type="submit">Guardar</button>
+    </form>
+</div>
+
+<div class="bloque">
+    <h2>Productos del pedido</h2>
+    <table class="tabla">
+        <thead>
+            <tr>
+                <th>Producto</th>
+                <th>Presentación</th>
+                <th>Cantidad</th>
+                <th>Precio unitario</th>
+                <th>Subtotal</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for detalle in pedido.detalles.all %}
+                <tr>
+                    <td>{{ detalle.presentacion.producto.nombre }}</td>
+                    <td>{{ detalle.presentacion.nombre_presentacion }}</td>
+                    <td>{{ detalle.cantidad }}</td>
+                    <td>${{ detalle.precio_unitario }}</td>
+                    <td>${{ detalle.subtotal }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,132 @@
+{% extends 'usuario/base_usuario.html' %}
+{% block titulo %}Checkout - Coca-Cola{% endblock %}
+{% block contenido %}
+<div class="bloque">
+    <h1>Finalizar compra</h1>
+</div>
+
+<div class="bloque">
+    <h2>Resumen de productos</h2>
+    <table class="tabla">
+        <thead>
+            <tr>
+                <th>Producto</th>
+                <th>Presentación</th>
+                <th>Cantidad</th>
+                <th>Subtotal</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+                <tr>
+                    <td>{{ item.presentacion.producto.nombre }}</td>
+                    <td>{{ item.presentacion.nombre_presentacion }}</td>
+                    <td>{{ item.cantidad }}</td>
+                    <td>${{ item.subtotal }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <p><strong>Subtotal:</strong> ${{ subtotal }}</p>
+    <p><strong>Impuestos (16%):</strong> ${{ impuestos }}</p>
+    <p><strong>Total a pagar:</strong> ${{ total }}</p>
+</div>
+
+<div class="bloque">
+    <h2>Datos de pago y envío</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ formulario.non_field_errors }}
+        <div class="bloque">
+            <h3>Método de pago</h3>
+            {{ formulario.metodo_pago }}
+            {{ formulario.metodo_pago.errors }}
+        </div>
+
+        <div class="bloque">
+            <h3>Dirección</h3>
+            <label>
+                {{ formulario.usar_nueva }} Registrar nueva dirección
+            </label>
+            {{ formulario.usar_nueva.errors }}
+            <div>
+                <label>Direcciones guardadas</label>
+                {{ formulario.direccion_existente }}
+                {{ formulario.direccion_existente.errors }}
+            </div>
+            <div id="bloque_nueva_direccion">
+                <label>Calle</label>
+                {{ formulario.calle }} {{ formulario.calle.errors }}
+                <label>Colonia</label>
+                {{ formulario.colonia }} {{ formulario.colonia.errors }}
+                <label>Código postal</label>
+                {{ formulario.codigo_postal }} {{ formulario.codigo_postal.errors }}
+                <label>Ciudad</label>
+                {{ formulario.ciudad }} {{ formulario.ciudad.errors }}
+                <label>Número</label>
+                {{ formulario.numero }} {{ formulario.numero.errors }}
+            </div>
+        </div>
+
+        <div class="bloque" id="pago_paypal">
+            <h3>Datos PayPal</h3>
+            <label>Correo de PayPal</label>
+            {{ formulario.correo_paypal }} {{ formulario.correo_paypal.errors }}
+        </div>
+
+        <div class="bloque" id="pago_tarjeta">
+            <h3>Datos de la tarjeta</h3>
+            <label>Nombre en la tarjeta</label>
+            {{ formulario.nombre_tarjeta }} {{ formulario.nombre_tarjeta.errors }}
+            <label>Número de tarjeta</label>
+            {{ formulario.numero_tarjeta }} {{ formulario.numero_tarjeta.errors }}
+            <label>Mes de vencimiento</label>
+            {{ formulario.mes_vencimiento }} {{ formulario.mes_vencimiento.errors }}
+            <label>Año de vencimiento</label>
+            {{ formulario.anio_vencimiento }} {{ formulario.anio_vencimiento.errors }}
+            <label>Código de seguridad</label>
+            {{ formulario.codigo_seguridad }} {{ formulario.codigo_seguridad.errors }}
+        </div>
+
+        <button class="btn" type="submit">Confirmar compra</button>
+    </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function alternarPago(){
+    var radios = document.getElementsByName('metodo_pago');
+    var paypal = document.getElementById('pago_paypal');
+    var tarjeta = document.getElementById('pago_tarjeta');
+    for(var i=0;i<radios.length;i++){
+        if(radios[i].checked && radios[i].value === 'paypal'){
+            paypal.style.display = 'block';
+            tarjeta.style.display = 'none';
+        }
+        if(radios[i].checked && radios[i].value === 'tarjeta'){
+            tarjeta.style.display = 'block';
+            paypal.style.display = 'none';
+        }
+    }
+}
+function alternarDireccion(){
+    var check = document.getElementById('id_usar_nueva');
+    var bloque = document.getElementById('bloque_nueva_direccion');
+    if(check && bloque){
+        bloque.style.display = check.checked ? 'block' : 'none';
+    }
+}
+document.addEventListener('DOMContentLoaded', function(){
+    alternarPago();
+    alternarDireccion();
+    document.querySelectorAll('input[name="metodo_pago"]').forEach(function(radio){
+        radio.addEventListener('change', alternarPago);
+    });
+    var check = document.getElementById('id_usar_nueva');
+    if(check){
+        check.addEventListener('change', alternarDireccion);
+    }
+});
+</script>
+{% endblock %}

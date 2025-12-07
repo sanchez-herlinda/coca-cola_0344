@@ -1,0 +1,18 @@
+{% extends 'admin/base_admin.html' %}
+{% block titulo %}Panel principal{% endblock %}
+{% block contenido %}
+<div class="bloque">
+    <h1>Panel de control</h1>
+    <p>Resumen rápido de los catálogos y operaciones recientes.</p>
+</div>
+
+<div class="bloque">
+    <h2>Conteo de registros</h2>
+    <ul>
+        {% for clave, total in conteos.items %}
+            <li>{{ clave }}: {{ total }}</li>
+        {% endfor %}
+    </ul>
+    <p>Total de pedidos: {{ pedidos_total }}</p>
+</div>
+{% endblock %}

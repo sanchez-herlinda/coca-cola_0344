@@ -1,0 +1,25 @@
+{% extends 'usuario/base_usuario.html' %}
+{% block titulo %}Marcas - Coca-Cola{% endblock %}
+{% block contenido %}
+<div class="bloque">
+    <h1>Marcas disponibles</h1>
+    <p>Selecciona una marca para ver sus productos.</p>
+</div>
+
+<div class="bloque">
+    {% with lista=marcas|default:menu_marcas %}
+        {% if lista %}
+            <div class="grid-tarjetas">
+                {% for marca in lista %}
+                    <div class="tarjeta">
+                        <h3>{{ marca.nombre }}</h3>
+                        <a class="btn" href="{% url 'productos_marca' marca.id %}">Ver productos</a>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p>No hay marcas registradas.</p>
+        {% endif %}
+    {% endwith %}
+</div>
+{% endblock %}

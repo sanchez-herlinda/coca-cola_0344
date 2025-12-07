@@ -1,0 +1,33 @@
+{% extends 'usuario/base_usuario.html' %}
+{% block titulo %}{{ titulo }} - Coca-Cola{% endblock %}
+{% block contenido %}
+<div class="bloque">
+    <h1>{{ titulo }}</h1>
+    {% if subtipo_actual %}
+        <p>Mostrando productos del subtipo <strong>{{ subtipo_actual.nombre }}</strong>.</p>
+    {% elif marca_actual %}
+        <p>Mostrando productos de la marca <strong>{{ marca_actual.nombre }}</strong>.</p>
+    {% endif %}
+</div>
+
+<div class="bloque">
+    {% if presentaciones %}
+        <div class="grid-tarjetas">
+            {% for presentacion in presentaciones %}
+                <div class="tarjeta">
+                    <a href="{% url 'detalle_producto' presentacion.id %}">
+                        <img src="{{ presentacion.producto.imagen|default:'https://via.placeholder.com/200x150.png?text=Producto' }}" alt="{{ presentacion.producto.nombre }}">
+                        <h3>{{ presentacion.producto.nombre }}</h3>
+                    </a>
+                    <p>{{ presentacion.nombre_presentacion }}</p>
+                    <p>Marca: {{ presentacion.producto.marca.nombre }}</p>
+                    <p>Precio: ${{ presentacion.precio_base }}</p>
+                    <a class="btn" href="{% url 'detalle_producto' presentacion.id %}">Detalle</a>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>No hay productos para mostrar.</p>
+    {% endif %}
+</div>
+{% endblock %}

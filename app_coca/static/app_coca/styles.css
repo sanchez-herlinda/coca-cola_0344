@@ -1,0 +1,268 @@
+html, body {
+    height: 100%;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #ffffff;
+    color: #333333;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.contenedor {
+    width: 90%;
+    margin: 0 auto;
+}
+
+.encabezado {
+    background: #b50000;
+    color: #ffffff;
+}
+
+.cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+}
+
+.logo {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 22px;
+}
+
+.saludo {
+    font-size: 14px;
+}
+
+.iconos {
+    display: flex;
+    gap: 14px;
+    font-size: 14px;
+}
+
+.icono {
+    color: #ffffff;
+    text-decoration: none;
+    background: #8c0000;
+    padding: 6px 10px;
+    border-radius: 4px;
+}
+
+.icono:hover {
+    background: #d20000;
+}
+
+.contador {
+    background: #ffffff;
+    color: #b50000;
+    padding: 2px 6px;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+.barra {
+    background: #f0f0f0;
+    border-top: 1px solid #d0d0d0;
+    border-bottom: 1px solid #d0d0d0;
+}
+
+.nav-lista {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    padding: 10px 0;
+    margin: 0;
+    gap: 16px;
+}
+
+.nav-lista a, .boton-submenu {
+    text-decoration: none;
+    color: #333333;
+    padding: 6px 8px;
+    border: 1px solid transparent;
+    background: none;
+    cursor: pointer;
+}
+
+.nav-lista a:hover, .boton-submenu:hover {
+    border: 1px solid #b50000;
+    color: #b50000;
+}
+
+.con-submenu {
+    position: relative;
+}
+
+.submenu {
+    position: absolute;
+    background: #ffffff;
+    border: 1px solid #cccccc;
+    padding: 8px;
+    display: none;
+    min-width: 140px;
+    z-index: 10;
+}
+
+.submenu a {
+    display: block;
+    padding: 6px;
+    color: #444444;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.submenu a:last-child {
+    border-bottom: none;
+}
+
+.submenu a:hover {
+    background: #f4f4f4;
+}
+
+.principal {
+    flex: 1;
+    padding: 20px 0 40px 0;
+}
+
+.bloque {
+    margin-bottom: 25px;
+}
+
+.bloque h1, .bloque h2, .bloque h3 {
+    margin-bottom: 10px;
+}
+
+.grid-tarjetas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: center;
+}
+
+.tarjeta {
+    border: 1px solid #dddddd;
+    background: #ffffff;
+    width: 220px;
+    padding: 12px;
+}
+
+.tarjeta img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    background: #efefef;
+}
+
+.tarjeta h3 {
+    font-size: 16px;
+    margin: 8px 0;
+    text-align: center;
+}
+
+.tarjeta p {
+    font-size: 14px;
+    margin: 4px 0;
+    text-align: center;
+}
+
+.btn {
+    display: inline-block;
+    padding: 8px 10px;
+    text-decoration: none;
+    background: #b50000;
+    color: #ffffff;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    text-align: center;
+}
+
+.btn:hover {
+    background: #d91818;
+}
+
+.mensajes {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 15px 0;
+}
+
+.mensaje {
+    padding: 8px;
+    margin-bottom: 6px;
+    border-left: 4px solid #b50000;
+    background: #ffe3e3;
+}
+
+.mensaje.success {
+    border-color: #1f7a1f;
+    background: #e9ffe9;
+}
+
+.tabla {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+}
+
+.tabla th, .tabla td {
+    border: 1px solid #cccccc;
+    padding: 8px;
+    text-align: left;
+}
+
+.tabla th {
+    background: #fafafa;
+}
+
+footer.pie {
+    background: #333333;
+    color: #ffffff;
+    padding: 12px 0;
+    text-align: center;
+    font-size: 14px;
+    margin-top: auto;
+}
+
+.bloque form {
+    max-width: 420px;
+    margin: 0 auto 20px auto;
+    display: flex;
+    flex-direction: column;
+    padding: 18px;
+    border: 1px solid #dddddd;
+    background: #fafafa;
+}
+
+.bloque form label {
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.bloque form input,
+.bloque form select,
+.bloque form textarea {
+    padding: 8px;
+    border: 1px solid #cccccc;
+    margin-bottom: 12px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.bloque form input[type="checkbox"],
+.bloque form input[type="radio"] {
+    width: auto;
+    margin-right: 6px;
+}
+
+.bloque form button,
+.bloque form .btn {
+    align-self: center;
+    width: 180px;
+    margin-top: 4px;
+}
